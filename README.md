@@ -18,8 +18,8 @@ Then visit <http://localhost:8000>.
 | File | What it holds |
 | --- | --- |
 | `index.html` | Page structure and most of the text |
-| `js/data.js` | Course sessions, packages, prices and tools |
-| `js/main.js` | Menu, curriculum accordion, package selection, form |
+| `js/data.js` | Course sessions, packages, prices, tools and corporate trainings |
+| `js/main.js` | Menu, curriculum accordion, package and training selection, forms |
 | `js/config.js` | Supabase address and public key for registrations |
 | `css/styles.css` | Colours, layout and animations |
 | `assets/` | Logo and faculty photo, with the 12 AI tool logos in `assets/tools/` |
@@ -28,7 +28,8 @@ The launch price also appears in `index.html` (page description, hero and form d
 
 ## Registrations
 
-The form saves to the `course_registrations` table in Supabase. The key in
+Course sign-ups save to the `course_registrations` table in Supabase, and corporate
+training requests save to `training_enquiries`. The key in
 `js/config.js` is a publishable key and safe to expose. Never commit a secret or
 `service_role` key.
 
