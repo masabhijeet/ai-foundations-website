@@ -1,6 +1,6 @@
-# AI Foundations: Capsule Educational Institute
+# The AI Masterclass: Capsule Educational Institute
 
-Landing and registration page for the AI Foundations course in Abu Dhabi.
+Landing and registration page for The AI Masterclass in Abu Dhabi.
 Plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Run it
@@ -22,7 +22,7 @@ Then visit <http://localhost:8000>.
 | `js/main.js` | Menu, curriculum accordion, package selection, form |
 | `js/config.js` | Supabase address and public key for registrations |
 | `css/styles.css` | Colours, layout and animations |
-| `assets/` | Logo and faculty photo |
+| `assets/` | Logo and faculty photo, with the 12 AI tool logos in `assets/tools/` |
 
 The launch price also appears in `index.html` (page description, hero and form default).
 
