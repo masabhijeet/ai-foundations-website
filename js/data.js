@@ -85,31 +85,99 @@ const TRAININGS = [
   {
     id: "ai-training-for-teams",
     name: "AI Training for Teams",
-    audience: "Companies, HR and L&D teams",
-    summary: "Live, hands-on training on real tasks from your team’s own jobs, for 10 to 200 people.",
+    audience: "Companies, HR and L&D teams · 10 to 200 people",
+    description: [
+      "Our complete hands-on program for company teams. People learn by doing: short explanations, then real prompts on real tasks from their own jobs. In the longer formats, each group also builds a simple AI assistant for something they do every week.",
+      "No coding is needed, and technical teams can take a deeper build track. We use the AI tools your company allows and adapt to your policy.",
+    ],
+    covers: [
+      "Why AI, why now: what changed this year, with live examples from teams like yours",
+      "AI for everyday work: writing, research, planning and data",
+      "Build your own assistant, in small groups",
+      "Show, share, next steps: agree what to use from tomorrow",
+    ],
+    outcomes: [
+      "Live sessions tailored to your team",
+      "Slides, practice exercises and a take-home guide",
+      "One working assistant per team in the longer program",
+      "A short summary for HR and L&D on what to do next",
+    ],
   },
   {
     id: "ai-for-everyday-work",
     name: "AI for everyday work",
-    audience: "Company teams",
-    summary: "Prompts, tools and workflows your team can use the next morning.",
+    audience: "Non-technical teams",
+    description: [
+      "A practical session for people who want to save time on the work they already do. Everyone practises prompts, tools and workflows on their own tasks, so they can use them the next morning.",
+    ],
+    covers: [
+      "Writing: emails, documents and reports",
+      "Research and planning",
+      "Working with data",
+      "Safe habits that follow your company’s rules on data",
+    ],
+    outcomes: [
+      "Prompts and workflows tested on real tasks",
+      "A take-home guide to keep using",
+      "Less fear and more practical confidence with AI",
+    ],
   },
   {
     id: "build-your-own-assistant",
     name: "Build your own assistant",
-    audience: "Company teams",
-    summary: "Each team builds a simple AI assistant for a real task.",
+    audience: "Teams ready to go further",
+    description: [
+      "Teams move from using AI to building with it. In small groups, people pick a task they do every week and build a simple AI assistant that helps with it. No coding is needed.",
+    ],
+    covers: [
+      "Choosing a task that is worth handing to an assistant",
+      "Building the assistant step by step in small groups",
+      "Trying it on a real task",
+      "Demonstrating it to the other teams",
+    ],
+    outcomes: [
+      "A simple assistant built by each group",
+      "An understanding of what assistants can and cannot do",
+      "Clear next steps for using it at work",
+    ],
   },
   {
     id: "gen-z-gen-alpha",
     name: "Gen Z & Gen Alpha",
-    audience: "Leaders, HR and brands",
-    summary: "How the next generation learns, decides and works.",
+    audience: "Leaders, HR teams and brands",
+    description: [
+      "An honest view of how the next generation of employees and customers learns, decides, works and uses AI, from a founder who belongs to that generation.",
+    ],
+    covers: [
+      "How Gen Z and Gen Alpha learn and make decisions",
+      "How they use AI",
+      "What they expect at work",
+      "What this means for hiring, teaching and selling",
+    ],
+    outcomes: [
+      "Workforce insights your leaders can discuss and use",
+      "Time to put your own questions to someone from that generation",
+    ],
   },
   {
     id: "student-workshops",
     name: "Student Workshops & Bootcamps",
-    audience: "Schools, clubs and camps",
-    summary: "Students build real projects in coding, AI, apps and entrepreneurship, from one workshop to a multi-day bootcamp.",
+    audience: "Schools, clubs and camps · ages 9 to 18",
+    description: [
+      "Students don’t learn AI by hearing about it. They learn by building it. Working in pairs and small teams, they create real projects in coding, AI, apps and entrepreneurship.",
+      "Choose a single workshop or a multi-day bootcamp that ends with a demo day. We adapt the project and pace to the age group and can link it to your curriculum. Laptops are best, but we can plan around shared devices or a computer lab.",
+    ],
+    covers: [
+      "Warm-up challenge: a quick, fun problem to solve",
+      "Learn and build: an AI chatbot, a game or a small app, depending on age",
+      "Make it yours: each team adds its own idea",
+      "Mini demo: teams present their projects",
+    ],
+    outcomes: [
+      "A finished project every student can show",
+      "Student certificates",
+      "A project showcase or demo day",
+      "Follow-up resources for teachers",
+    ],
   },
 ];

@@ -54,7 +54,6 @@
   openSession(sessionsEl.firstElementChild);
 
   /* ---------- Packages ---------- */
-  let selectedPackage = PACKAGES[0];
   const packagesEl = $("packages");
   packagesEl.innerHTML = PACKAGES.map((item, index) => `
     <article class="package${item.recommended ? " recommended" : ""}">
@@ -72,121 +71,148 @@
   packagesEl.addEventListener("click", (event) => {
     const button = event.target.closest("[data-package]");
     if (!button) return;
-    selectedPackage = PACKAGES.find((item) => item.id === button.dataset.package);
-    $("selected-name").textContent = selectedPackage.name;
-    $("selected-price").textContent = `AED ${selectedPackage.price}`;
-    $("register").scrollIntoView();
+    choose(`course:${button.dataset.package}`);
   });
 
   /* ---------- Corporate trainings ---------- */
   const trainingsEl = $("trainings");
-  const trainingSelect = $("training-select");
+  const checklist = (items) => `<ul>${items.map((item) => `<li>${icon("check")}<span>${escapeHtml(item)}</span></li>`).join("")}</ul>`;
   trainingsEl.innerHTML = TRAININGS.map((item) => `
     <article class="glass training">
-      <span class="mono-label">${escapeHtml(item.audience)}</span>
-      <h3>${escapeHtml(item.name)}</h3>
-      <p>${escapeHtml(item.summary)}</p>
-      <button class="btn btn-glass" type="button" data-training="${item.id}" aria-label="Request ${escapeHtml(item.name)}">Request training</button>
+      <div class="training-intro">
+        <span class="mono-label">${escapeHtml(item.audience)}</span>
+        <h3>${escapeHtml(item.name)}</h3>
+        ${item.description.map((text) => `<p>${escapeHtml(text)}</p>`).join("")}
+        <button class="btn btn-glass" type="button" data-training="${item.id}" aria-label="Register for ${escapeHtml(item.name)}">Register for this training</button>
+      </div>
+      <div><h4>What it covers</h4>${checklist(item.covers)}</div>
+      <div><h4>What you get</h4>${checklist(item.outcomes)}</div>
     </article>`).join("");
-  trainingSelect.insertAdjacentHTML("beforeend",
-    TRAININGS.map((item) => `<option value="${item.id}">${escapeHtml(item.name)}</option>`).join("") +
-    '<option value="not-sure">Not sure yet</option>');
 
   trainingsEl.addEventListener("click", (event) => {
     const button = event.target.closest("[data-training]");
-    if (!button) return;
-    trainingSelect.value = button.dataset.training;
-    $("training-register").scrollIntoView();
+    if (button) choose(`training:${button.dataset.training}`);
   });
 
-  /* ---------- Forms: save to Supabase, then show the success panel ---------- */
-  function setupForm({ form, success, again, table, minimums, toRow }) {
-    const submitButton = form.querySelector("[type=submit]");
-    const submitLabel = submitButton.querySelector("span");
-    const idleText = submitLabel.textContent;
-    const errorEl = form.querySelector(".form-error");
+  /* ---------- Registration: one form for the course and the trainings ---------- */
+  const form = $("registration-form");
+  const choiceEl = $("choice");
+  const submitButton = form.querySelector("[type=submit]");
+  const submitText = $("submit-label").textContent;
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const value = (name) => String(data.get(name) ?? "").trim();
-      errorEl.hidden = true;
+  // Option values look like "course:foundation" or "training:student-workshops".
+  choiceEl.innerHTML = `
+    <optgroup label="The AI Masterclass">
+      ${PACKAGES.map((item) => `<option value="course:${item.id}">AI Masterclass: ${item.name} (AED ${item.price})</option>`).join("")}
+    </optgroup>
+    <optgroup label="Corporate and group training">
+      ${TRAININGS.map((item) => `<option value="training:${item.id}">${escapeHtml(item.name)}</option>`).join("")}
+      <option value="training:not-sure">Team training: not sure which yet</option>
+    </optgroup>`;
 
-      // The browser checks required fields; this catches entries that are only spaces.
-      if (Object.entries(minimums).some(([name, length]) => value(name).length < length)) {
-        errorEl.hidden = false;
-        return;
-      }
-
-      submitButton.disabled = true;
-      submitLabel.textContent = "Sending…";
-      try {
-        const response = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${table}`, {
-          method: "POST",
-          headers: {
-            apikey: CONFIG.supabaseKey,
-            "Content-Type": "application/json",
-            Prefer: "return=minimal",
-          },
-          body: JSON.stringify(toRow(value)),
-        });
-        if (!response.ok) throw new Error(`Submission failed (${response.status})`);
-        form.reset();
-        form.hidden = true;
-        success.hidden = false;
-        success.focus();
-      } catch (error) {
-        console.error(error);
-        errorEl.hidden = false;
-      } finally {
-        submitButton.disabled = false;
-        submitLabel.textContent = idleText;
-      }
-    });
-
-    again.addEventListener("click", () => {
-      success.hidden = true;
-      form.hidden = false;
-      form.elements.fullName.focus();
-    });
+  function showChoice() {
+    const [type, id] = choiceEl.value.split(":");
+    const isCourse = type === "course";
+    const item = (isCourse ? PACKAGES : TRAININGS).find((entry) => entry.id === id);
+    $("selected-name").textContent = item ? item.name : "Team training";
+    $("selected-price").textContent = isCourse ? `AED ${item.price}` : "Fee on request";
+    // A disabled fieldset is skipped by both validation and FormData.
+    for (const [fieldset, active] of [[$("course-fields"), isCourse], [$("training-fields"), !isCourse]]) {
+      fieldset.hidden = !active;
+      fieldset.disabled = !active;
+    }
+    $("form-error").hidden = true;
   }
 
-  setupForm({
-    form: $("registration-form"),
-    success: $("form-success"),
-    again: $("register-another"),
-    table: "course_registrations",
-    minimums: { fullName: 2, phone: 7 },
-    toRow: (value) => ({
-      full_name: value("fullName"),
-      email: value("email"),
-      phone: value("phone"),
-      learner_type: value("learnerType"),
-      package: selectedPackage.id,
-      age_range: value("ageRange"),
-      ai_experience: value("aiExperience"),
-      preferred_contact: value("preferredContact"),
-      goals: value("goals") || null,
-      schedule_notes: value("scheduleNotes") || null,
-    }),
+  function showForm() {
+    $("form-success").hidden = true;
+    form.hidden = false;
+  }
+
+  function choose(value) {
+    showForm();
+    choiceEl.value = value;
+    showChoice();
+    $("register").scrollIntoView();
+  }
+
+  choiceEl.addEventListener("change", showChoice);
+  showChoice();
+
+  function buildEntry(value) {
+    const [type, id] = value("choice").split(":");
+    const person = { full_name: value("fullName"), email: value("email"), phone: value("phone") };
+    if (type === "course") {
+      return {
+        table: "course_registrations",
+        row: {
+          ...person,
+          package: id,
+          learner_type: value("learnerType"),
+          age_range: value("ageRange"),
+          ai_experience: value("aiExperience"),
+          preferred_contact: value("preferredContact"),
+          goals: value("goals") || null,
+          schedule_notes: value("scheduleNotes") || null,
+        },
+      };
+    }
+    return {
+      table: "training_enquiries",
+      row: {
+        ...person,
+        training: id,
+        organisation: value("organisation"),
+        group_size: value("groupSize"),
+        format: value("format"),
+        preferred_date: value("preferredDate") || null,
+        message: value("message") || null,
+      },
+    };
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (name) => String(data.get(name) ?? "").trim();
+    const { table, row } = buildEntry(value);
+    $("form-error").hidden = true;
+
+    // The browser checks required fields; this catches entries that are only spaces.
+    if (row.full_name.length < 2 || row.phone.length < 7 || (row.organisation ?? "ok").length < 2) {
+      $("form-error").hidden = false;
+      return;
+    }
+
+    submitButton.disabled = true;
+    $("submit-label").textContent = "Sending…";
+    try {
+      const response = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${table}`, {
+        method: "POST",
+        headers: {
+          apikey: CONFIG.supabaseKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(row),
+      });
+      if (!response.ok) throw new Error(`Registration failed (${response.status})`);
+      form.reset();
+      showChoice();
+      form.hidden = true;
+      $("form-success").hidden = false;
+      $("form-success").focus();
+    } catch (error) {
+      console.error(error);
+      $("form-error").hidden = false;
+    } finally {
+      submitButton.disabled = false;
+      $("submit-label").textContent = submitText;
+    }
   });
 
-  setupForm({
-    form: $("training-form"),
-    success: $("training-success"),
-    again: $("training-another"),
-    table: "training_enquiries",
-    minimums: { fullName: 2, organisation: 2, phone: 7 },
-    toRow: (value) => ({
-      full_name: value("fullName"),
-      email: value("email"),
-      phone: value("phone"),
-      organisation: value("organisation"),
-      training: value("training"),
-      format: value("format"),
-      group_size: value("groupSize"),
-      preferred_date: value("preferredDate") || null,
-      message: value("message") || null,
-    }),
+  $("register-another").addEventListener("click", () => {
+    showForm();
+    choiceEl.focus();
   });
 })();
