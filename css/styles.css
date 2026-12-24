@@ -77,10 +77,13 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .hero-inner { width: 100%; max-width: 80rem; margin-inline: auto; }
 .pill { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 2rem; padding: .5rem 1rem; border: 1px solid color-mix(in oklab, var(--blue) 35%, transparent); border-radius: 99px; background: color-mix(in oklab, var(--blue) 10%, transparent); font: 400 .75rem/1rem var(--mono); text-transform: uppercase; color: var(--blue); }
 .pulse { width: .5rem; height: .5rem; border-radius: 50%; background: var(--red); animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
-h1 { font-size: clamp(2.9rem, 15vw, 3.75rem); line-height: .9; font-weight: 700; }
+h1 { font-size: clamp(2rem, 12.5vw, 3.75rem); line-height: .9; font-weight: 700; }
 .gradient-text { background: linear-gradient(90deg, var(--blue), var(--foreground) 52%, var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 h1 .gradient-text { display: inline-block; }
 .hero-copy { max-width: 48rem; margin: 2rem auto 0; font-size: 1.125rem; line-height: 1.625; color: var(--muted); }
+.hero-copy { padding: 1.5rem; border: 1px solid var(--blue); border-radius: .5rem; background: color-mix(in oklab, var(--blue) 10%, transparent); box-shadow: var(--shadow-neon); color: var(--foreground); }
+.hero-copy strong { display: block; margin-bottom: .75rem; font-size: 1.5rem; line-height: 1.25; font-weight: 700; }
+.hero-copy em { display: inline-block; font-style: normal; color: var(--red); }
 .hero-actions { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
 .hero-actions .btn { width: 100%; }
 .price-tag { padding: .75rem 1.5rem; font: 400 .75rem/1rem var(--mono); text-transform: uppercase; color: var(--muted); }
@@ -97,7 +100,7 @@ h1 .gradient-text { display: inline-block; }
 .marquee { display: flex; width: max-content; animation: marquee 34s linear infinite; }
 .marquee ul { display: flex; gap: 1rem; padding-right: 1rem; }
 .marquee li { display: flex; align-items: center; gap: .75rem; height: 4rem; padding-inline: 1.5rem; font-size: .875rem; font-weight: 600; }
-.brand { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; font: 600 .875rem/1 var(--mono); fill: currentColor; }
+.brand { width: 1.5rem; height: 1.5rem; }
 
 /* ---------- Experience ---------- */
 .experience { display: grid; gap: 3.5rem; }
@@ -211,7 +214,8 @@ details p { max-width: 42rem; padding-top: 1rem; font-size: .875rem; line-height
 @media (min-width: 640px) {
   h1 { font-size: 4.5rem; }
   h2 { font-size: 3rem; line-height: 1; }
-  .hero-copy { font-size: 1.25rem; }
+  .hero-copy { padding: 1.75rem 2rem; font-size: 1.25rem; }
+  .hero-copy strong { font-size: 1.875rem; }
   .hero-actions { flex-direction: row; }
   .hero-actions .btn { width: auto; }
   .stats dd { font-size: 1.875rem; line-height: 2.25rem; }
