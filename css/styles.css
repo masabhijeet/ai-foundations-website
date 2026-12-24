@@ -138,6 +138,8 @@ h2.tight { line-height: 1.25; }
 .faculty p:not([class]) { margin-top: 1rem; line-height: 1.625; color: var(--muted); }
 .faculty .lead { margin-top: 1.75rem; }
 .faculty-role { margin-top: .75rem; font-size: 1.125rem; line-height: 1.75rem; color: var(--red); }
+.faculty-more { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.faculty-more .btn { margin-top: 1.5rem; }
 .awards { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .awards li { padding: .5rem 1rem; border: 1px solid var(--border); border-radius: 99px; background: color-mix(in oklab, var(--background) 60%, transparent); font-size: .75rem; line-height: 1rem; font-weight: 600; }
 
