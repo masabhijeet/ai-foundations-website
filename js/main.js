@@ -20,12 +20,9 @@
   });
 
   /* ---------- Tool strip (rendered twice for a seamless loop) ---------- */
-  const toolItems = TOOLS.map((tool) => {
-    const mark = tool.icon
-      ? `<svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="${tool.icon}"/></svg>`
-      : `<span class="brand" aria-hidden="true">${tool.glyph}</span>`;
-    return `<li class="glass">${mark}${tool.name}</li>`;
-  }).join("");
+  const toolItems = TOOLS.map((tool) =>
+    `<li class="glass"><img class="brand" src="${tool.logo}" alt="" width="24" height="24">${tool.name}</li>`
+  ).join("");
   $("tools").innerHTML = `<ul>${toolItems}</ul><ul aria-hidden="true">${toolItems}</ul>`;
 
   /* ---------- Curriculum: one session open at a time ---------- */
