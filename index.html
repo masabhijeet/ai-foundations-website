@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Foundations | Capsule Educational Institute</title>
+  <meta name="description" content="Master practical AI in 14 hands-on sessions at Capsule Educational Institute in Abu Dhabi. Launch tuition AED 499.">
+  <meta name="author" content="Capsule Educational Institute">
+  <meta property="og:title" content="AI Foundations | Capsule Educational Institute">
+  <meta property="og:description" content="An 8-week, no-code AI course with 42 hours of hands-on learning and a practical portfolio.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Icon sprite: use with <svg class="icon"><use href="#i-name"/></svg> -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zM20.054 15.987H3.946"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+  </svg>
+
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="container nav-inner">
+      <a href="#top" aria-label="Capsule Education home"><img class="nav-logo" src="assets/capsule-education-logo.png" alt="Capsule Educational Institute" width="855" height="218"></a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#pricing">Tuition</a>
+        <a class="btn btn-neon" href="#register">Register now <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#experience">Experience</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#pricing">Tuition</a>
+      <a href="#register">Register</a>
+    </div>
+  </nav>
+
+  <main>
+    <header id="top" class="hero">
+      <div class="hero-inner">
+        <p class="pill"><span class="pulse"></span> Abu Dhabi · Enrolment open</p>
+        <h1>MASTER THE<br><span class="gradient-text">AI FRONTIER</span></h1>
+        <p class="hero-copy">AI Foundations turns curiosity into practical capability. Learn how to direct, verify and create with today’s leading AI tools—without writing code.</p>
+        <div class="hero-actions">
+          <a class="btn btn-hero" href="#register">Reserve your seat <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <p class="glass price-tag">Launch tuition <strong>AED 499</strong></p>
+        </div>
+        <dl class="stats">
+          <div><dt>Duration</dt><dd>8 weeks</dd></div>
+          <div><dt>Course map</dt><dd>14 sessions</dd></div>
+          <div><dt>Live learning</dt><dd>42 hours</dd></div>
+          <div><dt>Required</dt><dd>No coding</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="ecosystem" aria-label="AI tools covered">
+      <p>The AI ecosystem you will learn to navigate</p>
+      <div class="marquee" id="tools"></div>
+    </section>
+
+    <section id="experience" class="section container experience">
+      <div>
+        <p class="eyebrow">How the course works</p>
+        <h2 class="tight">Learn it. Build it. Prove it.</h2>
+        <p class="lead">Each three-hour session pairs roughly 90 minutes of teaching and demonstration with 90 minutes in the lab. You leave with finished work, not just notes.</p>
+      </div>
+      <div class="steps">
+        <div><span>01</span><h3>Understand</h3><p>See what each model does, where it fails and when to trust it.</p></div>
+        <div><span>02</span><h3>Practice</h3><p>Apply every concept to real study, work or business tasks.</p></div>
+        <div><span>03</span><h3>Build</h3><p>Create nine-plus portfolio pieces across text, image, video and voice.</p></div>
+        <div><span>04</span><h3>Certify</h3><p>Complete a timed practical, present your workflow and earn the Capsule Certificate.</p></div>
+      </div>
+    </section>
+
+    <section id="curriculum" class="section band">
+      <div class="container">
+        <div class="split-heading">
+          <div>
+            <p class="eyebrow">14-session roadmap</p>
+            <h2>From first prompt to final portfolio.</h2>
+          </div>
+          <p>Select a session to explore what you will learn and produce.</p>
+        </div>
+        <div class="sessions" id="sessions"></div>
+      </div>
+    </section>
+
+    <section class="section container highlights" aria-label="Course highlights">
+      <article class="glass"><svg class="icon blue"><use href="#i-sparkles"/></svg><h3>A portfolio that proves ability</h3><p>Custom assistant, research brief, branded designs, image set, video, voiceover, polished document and more.</p></article>
+      <article class="glass"><svg class="icon red"><use href="#i-clock"/></svg><h3>Assessment through doing</h3><p>Portfolio 60%, practical exam 25%, participation and AI policy 15%. Pass mark: 60%.</p></article>
+      <article class="glass"><svg class="icon blue"><use href="#i-laptop"/></svg><h3>Built for complete beginners</h3><p>For learners 16+, teachers, office teams, parents, owners and career changers. Bring a laptop and email address.</p></article>
+    </section>
+
+    <section id="faculty" class="section band">
+      <div class="container faculty">
+        <div class="portrait"><img src="assets/abhijeet-mas-faculty.jpg" alt="M.A.S Abhijeet speaking at a microphone" width="1254" height="1254" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">Faculty profile</p>
+          <h2 class="large">M.A.S Abhijeet</h2>
+          <p class="faculty-role">India’s third-youngest CEO · Founder, Our Crazy Code</p>
+          <p class="lead">A 15-year-old Indian tech entrepreneur, educator and changemaker based in Abu Dhabi. Abhijeet founded Our Crazy Code at 12 after struggling to find programming resources that made advanced technology approachable for children.</p>
+          <p>Our Crazy Code has trained more than 10,000 learners across 15 countries in AI, coding and entrepreneurship. His work also includes Jaini AI, a voice-based digital tutor; InnovateX Institute, which brings free technology education to underserved communities; and Bridge, an anonymous support community for young innovators.</p>
+          <p>In the AI Foundations course, he translates real-world experience with emerging tools into structured, beginner-friendly lessons. Learners see each workflow demonstrated, practise it in the lab and receive guidance as they build portfolio-ready work.</p>
+          <ul class="awards"><li>India’s third-youngest CEO</li><li>Future Icon Award</li><li>Big Pitch Award</li><li>Young Genius Award</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section container">
+      <div class="center-heading">
+        <p class="eyebrow">Transparent tuition</p>
+        <h2>Choose how you learn.</h2>
+        <p>Every lab works on free tool tiers. Premium subscriptions are optional and shown separately, so you only pay for what you want.</p>
+      </div>
+      <div class="packages" id="packages"></div>
+      <p class="fine-print">Premium tool totals are current estimates for two months at vendor retail rates and may change. Capsule does not promise vendor discounts.</p>
+    </section>
+
+    <section id="register" class="section band">
+      <div class="container register">
+        <div>
+          <p class="eyebrow red">Course registration</p>
+          <h2 class="large">Start your AI foundation.</h2>
+          <p class="lead">Tell us about the learner, their experience and preferred schedule. Capsule Educational Institute will review the enquiry, confirm suitable cohort availability and share the final enrolment steps.</p>
+          <ul class="contact">
+            <li><svg class="icon"><use href="#i-pin"/></svg><span>ADCP Business Tower C, Office 1003, Electra Street, behind Al-Futtaim Honda Showroom, Al Danah, Zone 1, Abu Dhabi</span></li>
+            <li><a href="tel:+971502768411"><svg class="icon"><use href="#i-phone"/></svg>+971 50 276 8411</a></li>
+            <li><a href="https://www.instagram.com/capsule.edu_/" target="_blank" rel="noreferrer"><svg class="icon"><use href="#i-instagram"/></svg>@capsule.edu_</a></li>
+            <li><svg class="icon"><use href="#i-clock"/></svg>2 sessions weekly · 8 weeks</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>One practical resit at no charge</li>
+          </ul>
+        </div>
+
+        <div class="glass form-panel">
+          <div class="success" id="form-success" tabindex="-1" hidden>
+            <span class="success-mark"><svg class="icon"><use href="#i-check"/></svg></span>
+            <h3>Registration received.</h3>
+            <p>Thank you. Capsule Educational Institute can now follow up using your preferred contact method with cohort availability and enrolment details.</p>
+            <button class="btn btn-glass" type="button" id="register-another">Register another learner</button>
+          </div>
+
+          <form id="registration-form">
+            <div>
+              <p class="mono-label">Selected package</p>
+              <div class="selected-package" aria-live="polite"><h3 id="selected-name">Foundation Only</h3><span id="selected-price">AED 499</span></div>
+            </div>
+            <div class="form-row">
+              <label>Full name<input required name="fullName" minlength="2" maxlength="120" autocomplete="name" placeholder="Learner’s full name"></label>
+              <label>Email<input required name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+            </div>
+            <div class="form-row">
+              <label>Phone<input required name="phone" type="tel" minlength="7" maxlength="40" autocomplete="tel" placeholder="+971 ..."></label>
+              <label>Learner type
+                <select required name="learnerType">
+                  <option value="student">Student</option><option value="teacher">Teacher</option><option value="professional">Professional</option><option value="business-owner">Business owner</option><option value="parent">Parent</option><option value="career-changer">Career changer</option><option value="other">Other</option>
+                </select></label>
+            </div>
+            <div class="form-row">
+              <label>Age range
+                <select required name="ageRange">
+                  <option value="" disabled selected>Select age range</option><option value="16-17">16–17</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-44">35–44</option><option value="45-54">45–54</option><option value="55+">55+</option><option value="prefer-not-to-say">Prefer not to say</option>
+                </select></label>
+              <label>Current AI experience
+                <select required name="aiExperience">
+                  <option value="" disabled selected>Select experience</option><option value="none">None yet</option><option value="beginner">Beginner</option><option value="regular">Regular user</option><option value="advanced">Advanced user</option>
+                </select></label>
+            </div>
+            <label>Preferred contact method
+              <select required name="preferredContact">
+                <option value="" disabled selected>Select contact method</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option><option value="email">Email</option>
+              </select></label>
+            <label>What do you want to achieve with AI?<textarea name="goals" maxlength="1000" rows="4" placeholder="Tell us about the skills, project or outcome you want to work towards"></textarea></label>
+            <label>Schedule preferences or questions<textarea name="scheduleNotes" maxlength="500" rows="3" placeholder="Share preferred days, timing constraints or anything the admissions team should know"></textarea></label>
+            <button class="btn btn-neon btn-submit" type="submit"><span id="submit-label">Submit registration enquiry</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <p class="form-error" id="form-error" role="alert" hidden>We couldn’t send your registration. Please check that every required field is complete and try again.</p>
+            <p class="form-note">This submits an enrolment enquiry, not a payment. The team will confirm cohort dates, availability and next steps separately.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions, answered.</h2>
+      <div class="faq-list">
+        <details><summary>Do I need coding experience?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. The programme is built for complete beginners and requires only a laptop and email address.</p></details>
+        <details><summary>Do I have to buy premium AI tools?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. Every lab can be completed on free tiers. Packages B and C simply estimate optional subscriptions separately.</p></details>
+        <details><summary>What will I leave with?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Nine or more finished work samples, a personal AI use policy, a workflow map and the Capsule Certificate in AI Foundations.</p></details>
+        <details><summary>How am I assessed?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Portfolio work is 60%, a practical exercise is 25%, and participation plus policy work is 15%. The pass mark is 60%.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="assets/capsule-education-logo.png" alt="Capsule Educational Institute" width="855" height="218">
+      <div class="footer-info">
+        <p>ADCP Business Tower C, Office 1003, Electra Street, Al Danah, Zone 1, Abu Dhabi</p>
+        <p class="footer-links"><a href="tel:+971502768411">+971 50 276 8411</a><a href="https://www.instagram.com/capsule.edu_/" target="_blank" rel="noreferrer">Instagram @capsule.edu_</a></p>
+      </div>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

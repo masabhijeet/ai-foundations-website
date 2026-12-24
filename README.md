@@ -1,0 +1,38 @@
+# AI Foundations: Capsule Educational Institute
+
+Landing and registration page for the AI Foundations course in Abu Dhabi.
+Plain HTML, CSS and JavaScript, with no build step and no dependencies.
+
+## Run it
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Where things are
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | Page structure and most of the text |
+| `js/data.js` | Course sessions, packages, prices and tools |
+| `js/main.js` | Menu, curriculum accordion, package selection, form |
+| `js/config.js` | Supabase address and public key for registrations |
+| `css/styles.css` | Colours, layout and animations |
+| `assets/` | Logo and faculty photo |
+
+The launch price also appears in `index.html` (page description, hero and form default).
+
+## Registrations
+
+The form saves to the `course_registrations` table in Supabase. The key in
+`js/config.js` is a publishable key and safe to expose. Never commit a secret or
+`service_role` key.
+
+## Publish with GitHub Pages
+
+In the repository, go to **Settings → Pages**, choose **Deploy from a branch**,
+then select `main` and `/ (root)`.
