@@ -79,3 +79,37 @@ const PACKAGES = [
     ],
   },
 ];
+
+// Corporate and group trainings. "id" must match the values the database accepts.
+const TRAININGS = [
+  {
+    id: "ai-training-for-teams",
+    name: "AI Training for Teams",
+    audience: "Companies, HR and L&D teams",
+    summary: "Live, hands-on training on real tasks from your team’s own jobs, for 10 to 200 people.",
+  },
+  {
+    id: "ai-for-everyday-work",
+    name: "AI for everyday work",
+    audience: "Company teams",
+    summary: "Prompts, tools and workflows your team can use the next morning.",
+  },
+  {
+    id: "build-your-own-assistant",
+    name: "Build your own assistant",
+    audience: "Company teams",
+    summary: "Each team builds a simple AI assistant for a real task.",
+  },
+  {
+    id: "gen-z-gen-alpha",
+    name: "Gen Z & Gen Alpha",
+    audience: "Leaders, HR and brands",
+    summary: "How the next generation learns, decides and works.",
+  },
+  {
+    id: "student-workshops",
+    name: "Student Workshops & Bootcamps",
+    audience: "Schools, clubs and camps",
+    summary: "Students build real projects in coding, AI, apps and entrepreneurship, from one workshop to a multi-day bootcamp.",
+  },
+];

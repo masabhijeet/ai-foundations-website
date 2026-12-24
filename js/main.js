@@ -78,65 +78,115 @@
     $("register").scrollIntoView();
   });
 
-  /* ---------- Registration form ---------- */
-  const form = $("registration-form");
-  const submitButton = form.querySelector("[type=submit]");
+  /* ---------- Corporate trainings ---------- */
+  const trainingsEl = $("trainings");
+  const trainingSelect = $("training-select");
+  trainingsEl.innerHTML = TRAININGS.map((item) => `
+    <article class="glass training">
+      <span class="mono-label">${escapeHtml(item.audience)}</span>
+      <h3>${escapeHtml(item.name)}</h3>
+      <p>${escapeHtml(item.summary)}</p>
+      <button class="btn btn-glass" type="button" data-training="${item.id}" aria-label="Request ${escapeHtml(item.name)}">Request training</button>
+    </article>`).join("");
+  trainingSelect.insertAdjacentHTML("beforeend",
+    TRAININGS.map((item) => `<option value="${item.id}">${escapeHtml(item.name)}</option>`).join("") +
+    '<option value="not-sure">Not sure yet</option>');
 
-  function setSubmitting(submitting) {
-    submitButton.disabled = submitting;
-    $("submit-label").textContent = submitting ? "Sending registration…" : "Submit registration enquiry";
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const value = (name) => String(data.get(name) ?? "").trim();
-    $("form-error").hidden = true;
-
-    // The browser checks required fields; this catches entries that are only spaces.
-    if (value("fullName").length < 2 || value("phone").length < 7) {
-      $("form-error").hidden = false;
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const response = await fetch(`${CONFIG.supabaseUrl}/rest/v1/course_registrations`, {
-        method: "POST",
-        headers: {
-          apikey: CONFIG.supabaseKey,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify({
-          full_name: value("fullName"),
-          email: value("email"),
-          phone: value("phone"),
-          learner_type: value("learnerType"),
-          package: selectedPackage.id,
-          age_range: value("ageRange"),
-          ai_experience: value("aiExperience"),
-          preferred_contact: value("preferredContact"),
-          goals: value("goals") || null,
-          schedule_notes: value("scheduleNotes") || null,
-        }),
-      });
-      if (!response.ok) throw new Error(`Registration failed (${response.status})`);
-      form.reset();
-      form.hidden = true;
-      $("form-success").hidden = false;
-      $("form-success").focus();
-    } catch (error) {
-      console.error(error);
-      $("form-error").hidden = false;
-    } finally {
-      setSubmitting(false);
-    }
+  trainingsEl.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-training]");
+    if (!button) return;
+    trainingSelect.value = button.dataset.training;
+    $("training-register").scrollIntoView();
   });
 
-  $("register-another").addEventListener("click", () => {
-    $("form-success").hidden = true;
-    form.hidden = false;
-    form.elements.fullName.focus();
+  /* ---------- Forms: save to Supabase, then show the success panel ---------- */
+  function setupForm({ form, success, again, table, minimums, toRow }) {
+    const submitButton = form.querySelector("[type=submit]");
+    const submitLabel = submitButton.querySelector("span");
+    const idleText = submitLabel.textContent;
+    const errorEl = form.querySelector(".form-error");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const value = (name) => String(data.get(name) ?? "").trim();
+      errorEl.hidden = true;
+
+      // The browser checks required fields; this catches entries that are only spaces.
+      if (Object.entries(minimums).some(([name, length]) => value(name).length < length)) {
+        errorEl.hidden = false;
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitLabel.textContent = "Sending…";
+      try {
+        const response = await fetch(`${CONFIG.supabaseUrl}/rest/v1/${table}`, {
+          method: "POST",
+          headers: {
+            apikey: CONFIG.supabaseKey,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(toRow(value)),
+        });
+        if (!response.ok) throw new Error(`Submission failed (${response.status})`);
+        form.reset();
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch (error) {
+        console.error(error);
+        errorEl.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        submitLabel.textContent = idleText;
+      }
+    });
+
+    again.addEventListener("click", () => {
+      success.hidden = true;
+      form.hidden = false;
+      form.elements.fullName.focus();
+    });
+  }
+
+  setupForm({
+    form: $("registration-form"),
+    success: $("form-success"),
+    again: $("register-another"),
+    table: "course_registrations",
+    minimums: { fullName: 2, phone: 7 },
+    toRow: (value) => ({
+      full_name: value("fullName"),
+      email: value("email"),
+      phone: value("phone"),
+      learner_type: value("learnerType"),
+      package: selectedPackage.id,
+      age_range: value("ageRange"),
+      ai_experience: value("aiExperience"),
+      preferred_contact: value("preferredContact"),
+      goals: value("goals") || null,
+      schedule_notes: value("scheduleNotes") || null,
+    }),
+  });
+
+  setupForm({
+    form: $("training-form"),
+    success: $("training-success"),
+    again: $("training-another"),
+    table: "training_enquiries",
+    minimums: { fullName: 2, organisation: 2, phone: 7 },
+    toRow: (value) => ({
+      full_name: value("fullName"),
+      email: value("email"),
+      phone: value("phone"),
+      organisation: value("organisation"),
+      training: value("training"),
+      format: value("format"),
+      group_size: value("groupSize"),
+      preferred_date: value("preferredDate") || null,
+      message: value("message") || null,
+    }),
   });
 })();
