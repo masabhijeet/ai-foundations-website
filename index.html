@@ -140,18 +140,39 @@
       <p class="fine-print">Premium tool totals are current estimates for two months at vendor retail rates and may change. Capsule does not promise vendor discounts.</p>
     </section>
 
-    <section id="register" class="section band">
+    <section id="corporate" class="section band">
+      <div class="container">
+        <div class="split-heading">
+          <div>
+            <p class="eyebrow">Corporate training</p>
+            <h2>We also do corporate training.</h2>
+          </div>
+          <p>Practical AI skills, taught live at your office or online. Never a slides-only lecture: your people leave with something they built themselves.</p>
+        </div>
+        <div class="trainings" id="trainings"></div>
+
+        <h3 class="process-title">How it works, from first call to follow-up</h3>
+        <div class="steps process">
+          <div><span>01</span><h3>Discovery call</h3><p>We learn your team’s roles, tools, rules on data and the tasks that eat the most time. You approve a short plan and agenda.</p></div>
+          <div><span>02</span><h3>Tailoring</h3><p>Exercises are rebuilt around your real work: your documents, emails, reports and processes, with dummy data where needed.</p></div>
+          <div><span>03</span><h3>Live training</h3><p>In person, online or hybrid, with practice in small groups and time for questions.</p></div>
+          <div><span>04</span><h3>Follow-up</h3><p>Slides and a take-home guide. Longer programs add follow-up sessions that build on each other.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="section">
       <div class="container register">
         <div>
-          <p class="eyebrow red">Course registration</p>
-          <h2 class="large">Start your AI Masterclass.</h2>
-          <p class="lead">Tell us about the learner, their experience and preferred schedule. Capsule Educational Institute will review the enquiry, confirm suitable cohort availability and share the final enrolment steps.</p>
+          <p class="eyebrow red">Registration</p>
+          <h2 class="large">Register for a course or training.</h2>
+          <p class="lead">One form for everything. Choose The AI Masterclass for yourself, or a training for your team or school. Capsule Educational Institute will review your enquiry and share the next steps.</p>
           <ul class="contact">
             <li><svg class="icon"><use href="#i-pin"/></svg><span>ADCP Business Tower C, Office 1003, Electra Street, behind Al-Futtaim Honda Showroom, Al Danah, Zone 1, Abu Dhabi</span></li>
             <li><a href="tel:+971508802275"><svg class="icon"><use href="#i-phone"/></svg>+971 50 880 2275</a></li>
             <li><a href="https://www.instagram.com/capsule.edu_/" target="_blank" rel="noreferrer"><svg class="icon"><use href="#i-instagram"/></svg>@capsule.edu_</a></li>
-            <li><svg class="icon"><use href="#i-clock"/></svg>2 sessions weekly · 8 weeks</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>One practical resit at no charge</li>
+            <li><svg class="icon"><use href="#i-clock"/></svg>AI Masterclass: 2 sessions weekly · 8 weeks</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Team training: 10 to 200 people, in person in the UAE or online anywhere</li>
           </ul>
         </div>
 
@@ -159,45 +180,68 @@
           <div class="success" id="form-success" tabindex="-1" hidden>
             <span class="success-mark"><svg class="icon"><use href="#i-check"/></svg></span>
             <h3>Registration received.</h3>
-            <p>Thank you. Capsule Educational Institute can now follow up using your preferred contact method with cohort availability and enrolment details.</p>
-            <button class="btn btn-glass" type="button" id="register-another">Register another learner</button>
+            <p>Thank you. Capsule Educational Institute can now follow up with availability and next steps.</p>
+            <button class="btn btn-glass" type="button" id="register-another">Send another registration</button>
           </div>
 
           <form id="registration-form">
-            <div>
-              <p class="mono-label">Selected package</p>
-              <div class="selected-package" aria-live="polite"><h3 id="selected-name">Foundation Only</h3><span id="selected-price">AED 499</span></div>
-            </div>
+            <label>I am registering for
+              <select required name="choice" id="choice"></select></label>
+            <div class="selected-package" aria-live="polite"><h3 id="selected-name"></h3><span id="selected-price"></span></div>
             <div class="form-row">
-              <label>Full name<input required name="fullName" minlength="2" maxlength="120" autocomplete="name" placeholder="Learner’s full name"></label>
+              <label>Full name<input required name="fullName" minlength="2" maxlength="120" autocomplete="name" placeholder="Full name"></label>
               <label>Email<input required name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
             </div>
-            <div class="form-row">
-              <label>Phone<input required name="phone" type="tel" minlength="7" maxlength="40" autocomplete="tel" placeholder="+971 ..."></label>
-              <label>Learner type
+            <label>Phone<input required name="phone" type="tel" minlength="7" maxlength="40" autocomplete="tel" placeholder="+971 ..."></label>
+
+            <!-- Shown for The AI Masterclass packages -->
+            <fieldset id="course-fields" aria-label="Learner details">
+              <div class="form-row">
+                <label>Learner type
                 <select required name="learnerType">
                   <option value="student">Student</option><option value="teacher">Teacher</option><option value="professional">Professional</option><option value="business-owner">Business owner</option><option value="parent">Parent</option><option value="career-changer">Career changer</option><option value="other">Other</option>
                 </select></label>
-            </div>
-            <div class="form-row">
-              <label>Age range
+                <label>Age range
                 <select required name="ageRange">
                   <option value="" disabled selected>Select age range</option><option value="16-17">16–17</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-44">35–44</option><option value="45-54">45–54</option><option value="55+">55+</option><option value="prefer-not-to-say">Prefer not to say</option>
                 </select></label>
-              <label>Current AI experience
+              </div>
+              <div class="form-row">
+                <label>Current AI experience
                 <select required name="aiExperience">
                   <option value="" disabled selected>Select experience</option><option value="none">None yet</option><option value="beginner">Beginner</option><option value="regular">Regular user</option><option value="advanced">Advanced user</option>
                 </select></label>
-            </div>
-            <label>Preferred contact method
-              <select required name="preferredContact">
+                <label>Preferred contact method
+                <select required name="preferredContact">
                 <option value="" disabled selected>Select contact method</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option><option value="email">Email</option>
               </select></label>
-            <label>What do you want to achieve with AI?<textarea name="goals" maxlength="1000" rows="4" placeholder="Tell us about the skills, project or outcome you want to work towards"></textarea></label>
-            <label>Schedule preferences or questions<textarea name="scheduleNotes" maxlength="500" rows="3" placeholder="Share preferred days, timing constraints or anything the admissions team should know"></textarea></label>
-            <button class="btn btn-neon btn-submit" type="submit"><span id="submit-label">Submit registration enquiry</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+              <label>What do you want to achieve with AI?<textarea name="goals" maxlength="1000" rows="4" placeholder="Tell us about the skills, project or outcome you want to work towards"></textarea></label>
+              <label>Schedule preferences or questions<textarea name="scheduleNotes" maxlength="500" rows="3" placeholder="Share preferred days, timing constraints or anything the admissions team should know"></textarea></label>
+            </fieldset>
+
+            <!-- Shown for corporate and group trainings -->
+            <fieldset id="training-fields" aria-label="Training details" hidden disabled>
+              <div class="form-row">
+                <label>Organisation<input required name="organisation" minlength="2" maxlength="160" autocomplete="organization" placeholder="Company or school"></label>
+                <label>Group size
+                  <select required name="groupSize">
+                    <option value="" disabled selected>Select group size</option><option value="under-10">Under 10</option><option value="10-25">10–25</option><option value="26-50">26–50</option><option value="51-100">51–100</option><option value="101-200">101–200</option><option value="over-200">Over 200</option>
+                  </select></label>
+              </div>
+              <div class="form-row">
+                <label>Format
+                  <select required name="format">
+                    <option value="" disabled selected>Select format</option><option value="in-person">In person</option><option value="online">Online</option><option value="hybrid">Hybrid</option>
+                  </select></label>
+                <label>Preferred date (optional)<input name="preferredDate" type="date"></label>
+              </div>
+              <label>What should your group be able to do afterwards?<textarea name="message" maxlength="1000" rows="4" placeholder="Tell us about your group, the tools you use and the tasks you want help with"></textarea></label>
+            </fieldset>
+
+            <button class="btn btn-neon btn-submit" type="submit"><span id="submit-label">Submit registration</span><svg class="icon"><use href="#i-arrow"/></svg></button>
             <p class="form-error" id="form-error" role="alert" hidden>We couldn’t send your registration. Please check that every required field is complete and try again.</p>
-            <p class="form-note">This submits an enrolment enquiry, not a payment. The team will confirm cohort dates, availability and next steps separately.</p>
+            <p class="form-note">This is an enquiry, not a payment. The team will confirm dates, availability and next steps separately.</p>
           </form>
         </div>
       </div>
@@ -210,93 +254,6 @@
         <details><summary>Do I have to buy premium AI tools?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. Every lab can be completed on free tiers. Packages B and C simply estimate optional subscriptions separately.</p></details>
         <details><summary>What will I leave with?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Nine or more finished work samples, a personal AI use policy, a workflow map and the Capsule Certificate in The AI Masterclass.</p></details>
         <details><summary>How am I assessed?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Portfolio work is 60%, a practical exercise is 25%, and participation plus policy work is 15%. The pass mark is 60%.</p></details>
-      </div>
-    </section>
-    <section id="corporate" class="section band">
-      <div class="container">
-        <div class="split-heading">
-          <div>
-            <p class="eyebrow">Corporate training</p>
-            <h2>We also do corporate training.</h2>
-          </div>
-          <p>Practical AI skills, taught live at your office or online. Never a slides-only lecture: your people leave with something they built themselves.</p>
-        </div>
-        <div class="trainings" id="trainings"></div>
-
-        <div class="training-details">
-          <div>
-            <h3>What a session covers</h3>
-            <ol class="session-steps">
-              <li><strong>Why AI, why now</strong>What changed this year, with live examples from teams like yours.</li>
-              <li><strong>AI for everyday work</strong>Prompts, tools and workflows for writing, research, planning and data.</li>
-              <li><strong>Build your own assistant</strong>In small groups, everyone builds a simple AI assistant for a real task.</li>
-              <li><strong>Show, share, next steps</strong>Teams demo what they built, and everyone leaves with a take-home guide.</li>
-            </ol>
-          </div>
-          <div>
-            <h3>How it works</h3>
-            <ol class="session-steps">
-              <li><strong>Discovery call</strong>We learn your team’s roles, tools, rules on data and the tasks that eat the most time.</li>
-              <li><strong>Tailoring</strong>Exercises are rebuilt around your real work, with dummy data where needed.</li>
-              <li><strong>Live training</strong>In person, online or hybrid, with practice in small groups and time for questions.</li>
-              <li><strong>Follow-up</strong>Slides, exercises and a take-home guide with prompts and workflows.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="training-register" class="section container register">
-      <div>
-        <p class="eyebrow red">Training registration</p>
-        <h2 class="large">Train your team.</h2>
-        <p class="lead">Tell us about your organisation and the training you need. We will follow up to understand your team, then send a clear plan in writing.</p>
-        <ul class="contact">
-          <li><svg class="icon"><use href="#i-check"/></svg>Groups of 10 to 200 people</li>
-          <li><svg class="icon"><use href="#i-pin"/></svg>In person across the UAE</li>
-          <li><svg class="icon"><use href="#i-laptop"/></svg>Online anywhere on Zoom, Teams or Google Meet</li>
-          <li><svg class="icon"><use href="#i-sparkles"/></svg>No coding needed</li>
-          <li><a href="tel:+971508802275"><svg class="icon"><use href="#i-phone"/></svg>+971 50 880 2275</a></li>
-        </ul>
-      </div>
-
-      <div class="glass form-panel">
-        <div class="success" id="training-success" tabindex="-1" hidden>
-          <span class="success-mark"><svg class="icon"><use href="#i-check"/></svg></span>
-          <h3>Training request received.</h3>
-          <p>Thank you. Capsule Educational Institute can now contact you to plan the session.</p>
-          <button class="btn btn-glass" type="button" id="training-another">Send another request</button>
-        </div>
-
-        <form id="training-form">
-          <label>Training
-            <select required name="training" id="training-select">
-              <option value="" disabled selected>Select a training</option>
-            </select></label>
-          <div class="form-row">
-            <label>Your name<input required name="fullName" minlength="2" maxlength="120" autocomplete="name" placeholder="Full name"></label>
-            <label>Organisation<input required name="organisation" minlength="2" maxlength="160" autocomplete="organization" placeholder="Company or school"></label>
-          </div>
-          <div class="form-row">
-            <label>Work email<input required name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@company.com"></label>
-            <label>Phone<input required name="phone" type="tel" minlength="7" maxlength="40" autocomplete="tel" placeholder="+971 ..."></label>
-          </div>
-          <div class="form-row">
-            <label>Group size
-              <select required name="groupSize">
-                <option value="" disabled selected>Select group size</option><option value="under-10">Under 10</option><option value="10-25">10–25</option><option value="26-50">26–50</option><option value="51-100">51–100</option><option value="101-200">101–200</option><option value="over-200">Over 200</option>
-              </select></label>
-            <label>Format
-              <select required name="format">
-                <option value="" disabled selected>Select format</option><option value="in-person">In person</option><option value="online">Online</option><option value="hybrid">Hybrid</option>
-              </select></label>
-          </div>
-          <label>Preferred date (optional)<input name="preferredDate" type="date"></label>
-          <label>What should your team be able to do afterwards?<textarea name="message" maxlength="1000" rows="4" placeholder="Tell us about your team, the tools you use and the tasks you want help with"></textarea></label>
-          <button class="btn btn-neon btn-submit" type="submit"><span>Request this training</span><svg class="icon"><use href="#i-arrow"/></svg></button>
-          <p class="form-error" role="alert" hidden>We couldn’t send your request. Please check that every required field is complete and try again.</p>
-          <p class="form-note">This is an enquiry, not a payment. Dates and fees are confirmed separately.</p>
-        </form>
       </div>
     </section>
   </main>
